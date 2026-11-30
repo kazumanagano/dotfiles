@@ -37,7 +37,11 @@ macOS（Apple シリコン）の開発環境を作り直すための設定。
 | `xcode/KeyBindings/Default.idekeybindings` | `~/Library/Developer/Xcode/UserData/KeyBindings/` | コピー |
 | `Brewfile` | — | `brew bundle` で入れる |
 
-リンクを置く場所に既にファイルがある時は、消さずに `.bak-日時` を付けて残す。
+置く場所に既にファイルがある時の動きは、置くスクリプトによって違う。
+
+- `scripts/links.sh` が置くもの（`.zprofile`、mise、Karabiner、`git-squashed`）: 消さずに `.bak-日時` を付けて残す。
+- `.zshrc`、`.finicky.js`、`~/.config/git/ignore`: リンクでないファイルがあると、上書きする。
+- Xcode のキーバインド: 既にあれば、置かない。
 
 ## 入れないもの
 
