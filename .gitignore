@@ -1,1 +1,3 @@
-/.DS_Store
+.DS_Store
+# Karabiner-Elements が自動で作るバックアップ
+/.config/karabiner/automatic_backups/
