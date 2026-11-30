@@ -18,7 +18,7 @@ else
 fi
 
 # Git のデフォルト設定
-git config --global pull.rebase true
+git config --global pull.rebase merges
 git config --global core.editor "vim"
 
 # GPG署名の設定
