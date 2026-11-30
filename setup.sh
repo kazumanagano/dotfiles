@@ -2,7 +2,8 @@
 
 set -e
 
-DOTFILES_DIR="$HOME/dotfiles"
+# 各スクリプト (scripts/*.sh) からも参照するので export する
+export DOTFILES_DIR="$HOME/dotfiles"
 
 # --- Homebrew のインストール ---
 if ! command -v brew &> /dev/null; then
@@ -17,7 +18,7 @@ else
   HOMEBREW_PATH="/usr/local/bin/brew"
 fi
 
-echo 'eval "$('"$HOMEBREW_PATH"' shellenv)"' >> "$HOME/.zprofile"
+# .zprofile は dotfiles のものをリンクするので、ここでは書き足さない (scripts/links.sh)
 eval "$("$HOMEBREW_PATH" shellenv)"
 
 # --- dotfiles リポジトリのクローン ---
@@ -52,7 +53,7 @@ if [ -d "$DOTFILES_DIR" ]; then
   fi
 else
   echo "dotfiles リポジトリをクローンします..."
-  git clone https://github.com/your-username/dotfiles.git "$DOTFILES_DIR"
+  git clone https://github.com/kazumanagano/dotfiles.git "$DOTFILES_DIR"
 fi
 
 # --- git-prompt.sh と git-completion.bash の設定 ---
@@ -86,7 +87,9 @@ else
 fi
 
 # 各スクリプトを実行
-bash "$DOTFILES_DIR/scripts/homebrew.sh"
+# Brewfile の項目が 1 つでも入らないと、brew bundle は失敗で終わる。そこで止めずに、残りの設定へ進む
+bash "$DOTFILES_DIR/scripts/homebrew.sh" || echo "⚠️ Brewfile の一部を入れられませんでした。原因を直したあと、brew bundle --file=\"$DOTFILES_DIR/Brewfile\" をやり直してください。"
+bash "$DOTFILES_DIR/scripts/links.sh"
 bash "$DOTFILES_DIR/scripts/macos.sh"
 bash "$DOTFILES_DIR/scripts/git.sh"
 bash "$DOTFILES_DIR/scripts/zsh.sh"

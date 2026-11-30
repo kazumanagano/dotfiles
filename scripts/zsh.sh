@@ -24,6 +24,5 @@ else
   echo ".zshrc のシンボリックリンクは既に存在します。"
 fi
 
-# 設定を即時適用
-source "$HOME/.zshrc"
+# .zshrc は zsh 用なので、ここ (bash) では読み込まない。新しいターミナルを開くと反映される
 echo "Zsh の設定が完了しました！"
