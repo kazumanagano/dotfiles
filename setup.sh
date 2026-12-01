@@ -95,4 +95,18 @@ bash "$DOTFILES_DIR/scripts/git.sh"
 bash "$DOTFILES_DIR/scripts/zsh.sh"
 bash "$DOTFILES_DIR/scripts/xcode.sh"
 
+# --- dotfiles のリモートを SSH にする ---
+# clone は鍵が無くても通る HTTPS で行い、scripts/git.sh で GitHub にログインして SSH の鍵を登録したあとで切り替える。
+# 鍵で GitHub に入れない時 (ログインに失敗した時など) は切り替えない。切り替えると、次の setup.sh の pull が失敗するため
+DOTFILES_SSH_URL="git@github.com:kazumanagano/dotfiles.git"
+if [ "$(git -C "$DOTFILES_DIR" remote get-url origin)" != "$DOTFILES_SSH_URL" ]; then
+  if ssh -T -o BatchMode=yes -o StrictHostKeyChecking=accept-new git@github.com 2>&1 | grep -q "successfully authenticated"; then
+    git -C "$DOTFILES_DIR" remote set-url origin "$DOTFILES_SSH_URL"
+    echo "dotfiles のリモートを SSH にしました: $DOTFILES_SSH_URL"
+  else
+    echo "⚠️ SSH の鍵で GitHub に入れないので、dotfiles のリモートは HTTPS のままにしました。"
+    echo "  gh auth login のあとで、次を実行してください: git -C \"$DOTFILES_DIR\" remote set-url origin $DOTFILES_SSH_URL"
+  fi
+fi
+
 echo "セットアップが完了しました！ 🚀"
