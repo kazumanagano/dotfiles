@@ -89,6 +89,18 @@ fi
 # 各スクリプトを実行
 # Brewfile の項目が 1 つでも入らないと、brew bundle は失敗で終わる。そこで止めずに、残りの設定へ進む
 bash "$DOTFILES_DIR/scripts/homebrew.sh" || echo "⚠️ Brewfile の一部を入れられませんでした。原因を直したあと、brew bundle --file=\"$DOTFILES_DIR/Brewfile\" をやり直してください。"
+
+# --- Claude Code の CLI ---
+# Homebrew の cask は自動で更新されないので、Brewfile には入れず、公式のインストーラー (~/.local/bin/claude、自動更新) で入れる。
+# ~/.local/bin は .zshrc で PATH に入れているので、インストーラーが出す PATH の案内には従わない (.zshrc は公開リポジトリへのリンク)
+if [ -x "$HOME/.local/bin/claude" ]; then
+  echo "Claude Code は既に入っています: $("$HOME/.local/bin/claude" --version 2>/dev/null)"
+else
+  echo "Claude Code を公式のインストーラーで入れます..."
+  # pipefail が無いと、curl が失敗しても空の入力で bash が成功で終わり、警告が出ない
+  ( set -o pipefail; curl -fsSL https://claude.ai/install.sh | bash ) || echo "⚠️ Claude Code を入れられませんでした。あとで curl -fsSL https://claude.ai/install.sh | bash を実行してください。"
+fi
+
 bash "$DOTFILES_DIR/scripts/links.sh"
 bash "$DOTFILES_DIR/scripts/macos.sh"
 bash "$DOTFILES_DIR/scripts/git.sh"
