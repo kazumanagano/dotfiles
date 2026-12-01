@@ -104,6 +104,8 @@ cask "spotify"
 cask "tailscale-app"
 # JDK from the Eclipse Foundation (Adoptium)
 cask "temurin"
+# Application launcher and productivity tool
+cask "tinycast"
 # Open-source code editor
 cask "visual-studio-code"
 # Open-source code editor
