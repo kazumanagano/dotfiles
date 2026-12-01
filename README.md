@@ -20,6 +20,7 @@ macOS（Apple シリコン）の開発環境を作り直すための設定。
 6. git の設定と、コミットの署名の鍵を用意する（`scripts/git.sh`）。途中で GitHub へのログインと、鍵を作るかどうかを聞かれる。
 7. zsh のプラグインを入れ、`.zshrc` をリンクする（`scripts/zsh.sh`）。
 8. Xcode の設定を書き込む（`scripts/xcode.sh`）。
+9. dotfiles のリモートを SSH（`git@github.com:kazumanagano/dotfiles.git`）に替える。6 で登録した鍵で GitHub に入れない時は、HTTPS のままにする。
 
 終わったら、新しいターミナルを開く。
 
