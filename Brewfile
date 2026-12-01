@@ -64,6 +64,8 @@ cask "arc"
 cask "bartender"
 # Open source desktop password manager with encrypted vault and autofilling
 cask "bitwarden"
+# Terminal-based AI coding assistant
+cask "claude-code"
 # Tool to remove unnecessary files and folders from disk
 cask "cleanmymac"
 # OpenAI's coding agent that runs in your terminal
