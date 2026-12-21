@@ -101,6 +101,19 @@ else
   ( set -o pipefail; curl -fsSL https://claude.ai/install.sh | bash ) || echo "⚠️ Claude Code を入れられませんでした。あとで curl -fsSL https://claude.ai/install.sh | bash を実行してください。"
 fi
 
+# --- Devin CLI ---
+# 公式のインストールスクリプトで ~/.local/bin/devin に入れる (Homebrew の cask は brew upgrade での更新になる)。
+# スクリプトは最後に対話式の devin setup (ログイン) を起動する。curl | bash だと標準入力がパイプのままで
+# setup が入力を受け取れないので、いったんファイルに落としてから実行する
+if [ -x "$HOME/.local/bin/devin" ]; then
+  echo "Devin CLI は既に入っています: $("$HOME/.local/bin/devin" --version 2>/dev/null)"
+else
+  echo "Devin CLI を公式のインストールスクリプトで入れます。最後にログインを求められます..."
+  DEVIN_INSTALLER="$(mktemp "${TMPDIR:-/tmp}/devin-install.XXXXXX")"
+  { curl -fsSL https://cli.devin.ai/install.sh -o "$DEVIN_INSTALLER" && bash "$DEVIN_INSTALLER"; } || echo "⚠️ Devin CLI を入れられませんでした。あとで curl -fsSL https://cli.devin.ai/install.sh | bash を実行してください。"
+  rm -f "$DEVIN_INSTALLER"
+fi
+
 bash "$DOTFILES_DIR/scripts/links.sh"
 bash "$DOTFILES_DIR/scripts/macos.sh"
 bash "$DOTFILES_DIR/scripts/git.sh"
