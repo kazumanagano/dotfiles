@@ -119,6 +119,7 @@ bash "$DOTFILES_DIR/scripts/macos.sh"
 bash "$DOTFILES_DIR/scripts/git.sh"
 bash "$DOTFILES_DIR/scripts/zsh.sh"
 bash "$DOTFILES_DIR/scripts/xcode.sh"
+bash "$DOTFILES_DIR/scripts/launchd.sh"
 
 # --- dotfiles のリモートを SSH にする ---
 # clone は鍵が無くても通る HTTPS で行い、scripts/git.sh で GitHub にログインして SSH の鍵を登録したあとで切り替える。

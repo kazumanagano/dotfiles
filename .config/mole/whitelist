@@ -1,0 +1,28 @@
+# Mole Whitelist - Protected paths won't be deleted
+# mole_whitelist_format=2
+# Saved selections replace optional defaults; built-in safety protections still apply.
+# Add one pattern per line to keep items safe.
+
+# Mole 1.77.0 の既定の除外（このファイルがあると既定は読まれないので写しておく）
+~/Library/Caches/ms-playwright
+~/Library/Caches/camoufox*
+~/Library/Caches/Cypress*
+~/.gradle/caches/*
+~/.gradle/daemon/*
+~/.ollama/models/*
+~/Library/Caches/com.nssurge.surge-mac/*
+~/Library/Application Support/com.nssurge.surge-mac/*
+~/Library/Caches/org.R-project.R/R/renv/*
+~/Library/Caches/JetBrains*
+~/Library/Caches/com.jetbrains.toolbox*
+~/Library/Caches/tealdeer/tldr-pages
+~/Library/Caches/tlrc
+~/Library/Application Support/JetBrains*
+~/Library/Caches/com.apple.finder
+~/Library/Mobile Documents*
+FINDER_METADATA
+DS_STORE
+
+# 毎朝の掃除ジョブ（local.kauche-daily-cleanup）と、この週次ジョブ（local.mole-clean）のログ
+~/Library/Logs/kauche-daily-cleanup*
+~/Library/Logs/mole-clean*

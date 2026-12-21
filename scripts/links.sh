@@ -37,6 +37,8 @@ link() {
 
 link ".zprofile" "$HOME/.zprofile"
 link ".config/mise/config.toml" "$HOME/.config/mise/config.toml"
+# Mole の除外の一覧。mo clean --whitelist で直すと、リンクの先のこのファイルが書き換わる
+link ".config/mole/whitelist" "$HOME/.config/mole/whitelist"
 link "local/bin/git-squashed" "$HOME/local/bin/git-squashed"
 
 # Karabiner-Elements は、ファイル 1 個のリンクでは設定の変更を検知できないので、フォルダごとリンクにする
