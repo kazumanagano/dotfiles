@@ -130,3 +130,6 @@ export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
 # export ANTHROPIC_DEFAULT_OPUS_MODEL="claude-fable-5[1m]"
 # export ANTHROPIC_DEFAULT_SONNET_MODEL="claude-sonnet-5[1m]"
 # export ANTHROPIC_MODEL="opusplan"
+
+# direnv（kauche-app の .envrc を cd 時に読む）
+eval "$(direnv hook zsh)"

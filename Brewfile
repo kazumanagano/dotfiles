@@ -7,6 +7,8 @@ tap "datadog-labs/pack"
 tap "lycorp-jp/tap"
 # Microsoft Azure CLI 2.0
 brew "azure-cli"
+# Load/unload environment variables based on $PWD
+brew "direnv"
 # Play, record, convert, and stream select audio and video codecs
 brew "ffmpeg"
 # GitHub command-line tool
