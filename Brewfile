@@ -27,6 +27,8 @@ brew "jq"
 brew "mas"
 # Polyglot runtime manager (asdf rust clone)
 brew "mise"
+# Deep clean and optimize your Mac
+brew "mole"
 # Open-source, cross-platform JavaScript runtime environment
 brew "node"
 # Pinentry for GPG on Mac
