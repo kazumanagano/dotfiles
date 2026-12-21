@@ -5,6 +5,7 @@
 tap "aquaproj/aqua"
 tap "datadog-labs/pack"
 tap "lycorp-jp/tap"
+tap "mobai-app/tap"
 # Microsoft Azure CLI 2.0
 brew "azure-cli"
 # Load/unload environment variables based on $PWD
@@ -55,6 +56,8 @@ brew "yq"
 brew "datadog-labs/pack/pup", trusted: true
 # Give AI agents eyes and hands on iOS Simulator and Android devices
 brew "lycorp-jp/tap/sim-use", trusted: true
+# Run more iOS, tvOS, watchOS, and visionOS simulators on one Mac by disabling unneeded background daemons
+brew "mobai-app/tap/simslim", trusted: true
 # Command-line interface for 1Password
 cask "1password-cli"
 # Tools for building Android applications
